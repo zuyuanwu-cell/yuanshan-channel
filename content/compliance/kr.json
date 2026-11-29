@@ -70,10 +70,10 @@
         "广告素材"
       ],
       "who": "营业者/卖家",
-      "note": "2026-11-27起禁用AI生成、真假难辨的医生、药师、教授等形象推荐化妆品；标注虚拟人物也不豁免。",
-      "official_url": "https://www.law.go.kr/LSW/lsRvsRsnListP.do?chrClsCd=010202&lsId=002015&lsRvsGubun=all",
-      "source_checked": "2026-11-01",
-      "needs_review": false
+      "note": "2026-11-27起禁AI假专家广告（标虚拟人物也不豁免）；违反可处该品目广告业务停止2/4/6/12个月。",
+      "official_url": "https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=292311",
+      "source_checked": "2026-11-29",
+      "needs_review": true
     },
     {
       "id": "kr-label-ad-guideline",
@@ -144,6 +144,23 @@
       "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16000",
       "source_checked": "2026-11-24",
       "needs_review": false
+    },
+    {
+      "id": "kr-recall-plan-deadline",
+      "name_zh": "危害化妆品召回计划书期限",
+      "authority": "MFDS",
+      "type": "safety",
+      "mandatory": true,
+      "cost": "未知",
+      "time": "知悉后3日内",
+      "docs": [
+        "召回计划书"
+      ],
+      "who": "召回义务人（制造/责任销售等）",
+      "note": "2026-11-26起，知悉属召回对象后，计划书提交期限由5日改为3日。",
+      "official_url": "https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=292311",
+      "source_checked": "2026-11-29",
+      "needs_review": true
     }
   ],
   "steps": [
