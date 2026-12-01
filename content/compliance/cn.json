@@ -147,6 +147,25 @@
       "needs_review": true
     },
     {
+      "id": "cn-stsc-113",
+      "name_zh": "安全技术规范原料标准（第113号：禁驱蚊酯、新增3种染发剂）",
+      "authority": "国家药监局 / 中检院",
+      "type": "testing",
+      "mandatory": true,
+      "cost": "未知",
+      "time": "染发剂与食品黄4号着色剂标准自2026-12-01实施；丁基乙酰氨基丙酸乙酯自2028-12-01实施，鼓励提前执行",
+      "docs": [
+        "配方排查 ETHYL BUTYLACETYLAMINOPROPIONATE（CAS 52304-36-6，驱蚊酯）",
+        "宣称防蚊驱蚊的产品按农药登记，不得按化妆品管理",
+        "染发产品使用酸性黄23号、酸性蓝9号、碱性紫2号时按表7限量与杂质要求"
+      ],
+      "who": "注册人、备案人、工厂、配方商、染发品牌，以及配方中使用驱蚊酯或宣称防蚊的企业",
+      "note": "第113号：驱蚊酯2028-12-01起禁用（鼓励提前执行）；3种着色剂新增为准用染发剂，食品黄4号着色剂标准修订。中检院有问答。",
+      "official_url": "https://www.nmpa.gov.cn/xxgk/ggtg/hzhpggtg/jmhzhptg/20261201093709152.html",
+      "source_checked": "2026-12-01",
+      "needs_review": false
+    },
+    {
       "id": "cn-stsc-nano-arbutin-draft",
       "name_zh": "安全技术规范原料修订（征求意见）",
       "authority": "中检院",
