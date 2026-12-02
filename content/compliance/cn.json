@@ -203,6 +203,25 @@
       "needs_review": true
     },
     {
+      "id": "cn-shared-formula-guidance-draft",
+      "name_zh": "共用配方体系近似化妆品资料要求（征求意见）",
+      "authority": "中检院",
+      "type": "registration",
+      "mandatory": false,
+      "cost": "免费（征求意见）",
+      "time": "征求意见至 2026-12-31；定稿前未作为指导原则生效",
+      "docs": [
+        "与代表性产品的配方对照一览表",
+        "配方体系近似说明（相同点、差异、代表性产品选择依据）",
+        "共用资料科学性、合理性评估"
+      ],
+      "who": "同一注册人/备案人、同一品牌系列产品的企业、工厂、安评与功效评价机构",
+      "note": "12-02征求至12-31。一般单个辅料调整不超过0.5%、合计不超过2%；多产地微生物与理化须分做。草案未生效。",
+      "official_url": "https://www.nidc.org.cn/nifdc/bshff/hzhpjssp/hzpsptzgg/202612021633372309418.html",
+      "source_checked": "2026-12-02",
+      "needs_review": true
+    },
+    {
       "id": "cn-customs-284",
       "name_zh": "进出口检验检疫（第284号）",
       "authority": "海关总署",
