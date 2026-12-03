@@ -112,6 +112,24 @@
       "needs_review": false
     },
     {
+      "id": "kr-func-review-qa-spf-standard",
+      "name_zh": "防晒审查人体试验标准样品",
+      "authority": "MFDS",
+      "type": "testing",
+      "mandatory": false,
+      "cost": "未知",
+      "time": "问答集已挂网",
+      "docs": [
+        "ISO 24444人体试验资料",
+        "病例记录等同场试验依据"
+      ],
+      "who": "责任销售业者/检测实验室",
+      "note": "안내서-1342-03（12-02挂网）：SPF50+可用全员P8；SPF30不可全员只用P2；同场可借用P8但须交记录。指南无对外法律效力。",
+      "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16036",
+      "source_checked": "2026-12-03",
+      "needs_review": true
+    },
+    {
       "id": "kr-ad-substantiation-spf",
       "name_zh": "防晒SPF/PA广告实证",
       "authority": "MFDS",
