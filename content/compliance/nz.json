@@ -4,7 +4,7 @@
   "flag": "🇳🇿",
   "region": "大洋洲",
   "difficulty": 2,
-  "summary": "2026-01-01 起，进口和生产须符合更新后的化妆品组合标准。",
+  "summary": "2026-01-01起须符合更新后组合标准；按旧标准的产品可供应至2026-12-31。",
   "items": [
     {
       "id": "nz-gs",
@@ -16,9 +16,54 @@
       "time": "未知",
       "docs": [],
       "who": "进口商或生产商",
-      "note": "含有害成分的产品须符合，即使成品本身未标为有害。",
-      "official_url": "https://www.epa.govt.nz/hazardous-substances/rules-notices-and-how-to-comply/specific-substance-guidance/cosmetics/updated-rules-for-cosmetics/",
-      "source_checked": "2026-10-24",
+      "note": "2026-01-01起适用修订后标准。含有害成分即须符合，即使成品未标为有害。",
+      "official_url": "https://gazette.govt.nz/notice/id/2024-sl388",
+      "source_checked": "2026-12-03",
+      "needs_review": false
+    },
+    {
+      "id": "nz-transition",
+      "name_zh": "旧标准产品供应过渡",
+      "authority": "新西兰环保署",
+      "type": "safety",
+      "mandatory": true,
+      "cost": "未知",
+      "time": "未知",
+      "docs": [],
+      "who": "进口商、生产商或供应商",
+      "note": "按修订前标准的产品可供应至2026-12-31；不合规库存须在2027-06-30前处置",
+      "official_url": "https://gazette.govt.nz/notice/id/2024-sl388",
+      "source_checked": "2026-12-03",
+      "needs_review": false
+    },
+    {
+      "id": "nz-pfas",
+      "name_zh": "含 PFAS 化妆品停用",
+      "authority": "新西兰环保署",
+      "type": "safety",
+      "mandatory": true,
+      "cost": "未知",
+      "time": "未知",
+      "docs": [],
+      "who": "进口商、生产商或供应商",
+      "note": "2026-12-31后不得进口或生产；可供应至2027-12-31；须在2028-06-30前处置",
+      "official_url": "https://gazette.govt.nz/notice/id/2024-sl388",
+      "source_checked": "2026-12-03",
+      "needs_review": false
+    },
+    {
+      "id": "nz-homosalate",
+      "name_zh": "水杨酸薄荷酯过渡期",
+      "authority": "新西兰环保署",
+      "type": "safety",
+      "mandatory": true,
+      "cost": "未知",
+      "time": "未知",
+      "docs": [],
+      "who": "进口商、生产商或供应商",
+      "note": "符合修订前标准的可进口/生产至2027-06-30、供应至2028-06-30，2029-03-31前处置",
+      "official_url": "https://gazette.govt.nz/notice/id/2025-sl3889",
+      "source_checked": "2026-12-03",
       "needs_review": false
     },
     {
@@ -32,24 +77,9 @@
       "docs": [],
       "who": "进口商或生产商",
       "note": "附表 4 至 8 列禁限用和准用成分。具体物质未抄录。",
-      "official_url": "https://www.epa.govt.nz/hazardous-substances/rules-notices-and-how-to-comply/specific-substance-guidance/cosmetics/updated-rules-for-cosmetics/",
-      "source_checked": "2026-10-24",
+      "official_url": "https://gazette.govt.nz/notice/id/2024-sl388",
+      "source_checked": "2026-12-03",
       "needs_review": true
-    },
-    {
-      "id": "nz-pfas",
-      "name_zh": "含 PFAS 化妆品停用",
-      "authority": "新西兰环保署",
-      "type": "safety",
-      "mandatory": true,
-      "cost": "未知",
-      "time": "未知",
-      "docs": [],
-      "who": "进口商或生产商",
-      "note": "2027-01-01 起不得进口或生产含 PFAS 的化妆品",
-      "official_url": "https://www.epa.govt.nz/hazardous-substances/rules-notices-and-how-to-comply/specific-substance-guidance/cosmetics/updated-rules-for-cosmetics/",
-      "source_checked": "2026-10-24",
-      "needs_review": false
     },
     {
       "id": "nz-hs",
@@ -77,7 +107,7 @@
       "type": "tax-customs"
     }
   ],
-  "last_verified": "2026-10-24",
+  "last_verified": "2026-12-03",
   "hs_codes": {
     "status": "pending",
     "items": []
