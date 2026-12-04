@@ -336,6 +336,24 @@
       "needs_review": false
     },
     {
+      "id": "cn-gb-48760-toothpaste-safety",
+      "name_zh": "牙膏安全通用技术要求（GB 48760—2026）",
+      "authority": "市场监管总局（国家标准委）",
+      "type": "safety",
+      "mandatory": true,
+      "cost": "未知",
+      "time": "2028-06-01 正式实施",
+      "docs": [
+        "对照 GB 48760—2026 的理化、有害物质、微生物、检验、包材、标签与贮运要求",
+        "儿童牙膏总氟、单次用量提示及包装警示用语"
+      ],
+      "who": "牙膏生产企业、进口商、备案人",
+      "note": "GB 48760强制国标，2028-06-01实施。二噁烷收至10mg/kg，菌落总数100CFU/g，儿童总氟≤0.11%须警示。实施前已产进口可售至保质期。",
+      "official_url": "https://www.nmpa.gov.cn/xxgk/zhcjd/zhcjdhzhp/20261204113006192.html",
+      "source_checked": "2026-12-04",
+      "needs_review": true
+    },
+    {
       "id": "cn-oral-care-gb",
       "name_zh": "口腔护理推荐性国标（牙膏/禁添检测）",
       "authority": "市场监管总局（国家标准委）",
