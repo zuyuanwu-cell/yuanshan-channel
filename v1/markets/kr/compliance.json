@@ -1,0 +1,216 @@
+{
+  "api": "yuanshan-channel/v1",
+  "access": "public-read",
+  "auth": null,
+  "generated": "2026-10-26",
+  "disclaimer": "每条资讯都附来源链接。标了「待核实」的条目来自媒体或第三方转述，引用前打开原文。费用、排名和法规以官方页面为准。",
+  "kind": "compliance",
+  "id": "kr",
+  "name_zh": "韩国",
+  "region": "东亚",
+  "region_slug": "east-asia",
+  "page": "/compliance/kr/",
+  "market": {
+    "country": "kr",
+    "name_zh": "韩国",
+    "flag": "🇰🇷",
+    "region": "东亚",
+    "difficulty": 2,
+    "summary": "进口商须登记为化妆品「责任销售业」，每次通关前预申报。",
+    "items": [
+      {
+        "id": "kr-distributor",
+        "name_zh": "化妆品责任销售业登记",
+        "authority": "MFDS",
+        "type": "local-rep",
+        "mandatory": true,
+        "cost": "未知",
+        "time": "未知",
+        "docs": [
+          "登记申请",
+          "责任销售管理人资质"
+        ],
+        "who": "韩国进口商",
+        "note": "",
+        "official_url": "https://www.mfds.go.kr/wpge/m_642/de050601l0021.do",
+        "source_checked": "2026-10-23",
+        "needs_review": false
+      },
+      {
+        "id": "kr-customs",
+        "name_zh": "通关前标准通关预申报",
+        "authority": "KPTA / 韩国海关",
+        "type": "tax-customs",
+        "mandatory": true,
+        "cost": "未知",
+        "time": "未知",
+        "docs": [],
+        "who": "进口商",
+        "note": "HS 编码待补",
+        "official_url": "https://www.customs.go.kr/call/ad/crmcc/selectFaqViewPage.do?cnslKnwlSrno=239&mi=6822",
+        "source_checked": "2026-10-23",
+        "needs_review": true
+      },
+      {
+        "id": "kr-label",
+        "name_zh": "韩文标签",
+        "authority": "MFDS",
+        "type": "label",
+        "mandatory": true,
+        "cost": "未知",
+        "time": "未知",
+        "docs": [
+          "全成分",
+          "责任销售业者",
+          "有效期"
+        ],
+        "who": "进口商",
+        "note": "2026-10-20 起（法律第22113号）：包装/标示被损毁、伪造、变造的化妆品，MFDS 可要求卖家停售并删除网店商品信息",
+        "official_url": "https://www.mfds.go.kr/eng/index.do",
+        "source_checked": "2026-10-23",
+        "needs_review": true
+      },
+      {
+        "id": "kr-ai-expert-ad-ban",
+        "name_zh": "禁AI假专家广告",
+        "authority": "MFDS",
+        "type": "label",
+        "mandatory": true,
+        "cost": "未知",
+        "time": "未知",
+        "docs": [
+          "广告素材"
+        ],
+        "who": "营业者/卖家",
+        "note": "2026-11-27起禁AI假专家广告（标虚拟人物也不豁免）；违反可处该品目广告业务停止2/4/6/12个月。",
+        "official_url": "https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=292311",
+        "source_checked": "2026-11-29",
+        "needs_review": true
+      },
+      {
+        "id": "kr-label-ad-guideline",
+        "name_zh": "化妆品表示·广告管理指针",
+        "authority": "MFDS",
+        "type": "label",
+        "mandatory": true,
+        "cost": "未知",
+        "time": "未知",
+        "docs": [
+          "表示广告资料",
+          "功效实证资料"
+        ],
+        "who": "责任销售业者/卖家",
+        "note": "2026-11-30定稿为안내서-0086-08：含量按成品计并写单位；新增双下巴、医疗器械、ECM等禁止示例。指针无对外强制力。",
+        "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16018",
+        "source_checked": "2026-12-01",
+        "needs_review": true
+      },
+      {
+        "id": "kr-func-review-spf-iso",
+        "name_zh": "功能性化妆品防晒审查",
+        "authority": "MFDS",
+        "type": "testing",
+        "mandatory": true,
+        "cost": "未知",
+        "time": "2027-11-10起",
+        "docs": [
+          "SPF/PA试验资料",
+          "功能性化妆品审查申请"
+        ],
+        "who": "责任销售业者/进口商",
+        "note": "第2026-75号：SPF/PA可增列ISO人体外试验；资料免除范围收紧。2027-11-10施行。",
+        "official_url": "https://www.mfds.go.kr/law/board/boardDetail.do?brdId=data0008&menuKey=28&seq=15204",
+        "source_checked": "2026-11-12",
+        "needs_review": false
+      },
+      {
+        "id": "kr-func-review-qa-spf-standard",
+        "name_zh": "防晒审查人体试验标准样品",
+        "authority": "MFDS",
+        "type": "testing",
+        "mandatory": false,
+        "cost": "未知",
+        "time": "问答集已挂网",
+        "docs": [
+          "ISO 24444人体试验资料",
+          "病例记录等同场试验依据"
+        ],
+        "who": "责任销售业者/检测实验室",
+        "note": "안내서-1342-03（12-02挂网）：SPF50+可用全员P8；SPF30不可全员只用P2；同场可借用P8但须交记录。指南无对外法律效力。",
+        "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16036",
+        "source_checked": "2026-12-03",
+        "needs_review": true
+      },
+      {
+        "id": "kr-ad-substantiation-spf",
+        "name_zh": "防晒SPF/PA广告实证",
+        "authority": "MFDS",
+        "type": "label",
+        "mandatory": true,
+        "cost": "未知",
+        "time": "2027-11-10起",
+        "docs": [
+          "SPF/PA实证资料"
+        ],
+        "who": "营业者/卖家",
+        "note": "第2026-76号：标SPF/PA须用功能性化妆品相应功能实证资料。2027-11-10施行。",
+        "official_url": "https://www.mfds.go.kr/law/board/boardDetail.do?brdId=data0008&menuKey=28&seq=15205",
+        "source_checked": "2026-11-12",
+        "needs_review": false
+      },
+      {
+        "id": "kr-func-exemption-report-guide",
+        "name_zh": "功能性化妆品免审报告指南",
+        "authority": "MFDS",
+        "type": "registration",
+        "mandatory": false,
+        "cost": "未知",
+        "time": "提交后不可改",
+        "docs": [
+          "功能性化妆品审查免除品目报告"
+        ],
+        "who": "责任销售业者/制造业者",
+        "note": "2026-11-18修订（11-23挂网）：新增要件确认不可及案例；定制妆最多一次报10个。指南无对外法律效力。",
+        "official_url": "https://www.mfds.go.kr/brd/m_1060/view.do?seq=16000",
+        "source_checked": "2026-11-24",
+        "needs_review": false
+      },
+      {
+        "id": "kr-recall-plan-deadline",
+        "name_zh": "危害化妆品召回计划书期限",
+        "authority": "MFDS",
+        "type": "safety",
+        "mandatory": true,
+        "cost": "未知",
+        "time": "知悉后3日内",
+        "docs": [
+          "召回计划书"
+        ],
+        "who": "召回义务人（制造/责任销售等）",
+        "note": "2026-11-26起，知悉属召回对象后，计划书提交期限由5日改为3日。",
+        "official_url": "https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=292311",
+        "source_checked": "2026-11-29",
+        "needs_review": true
+      }
+    ],
+    "steps": [
+      {
+        "title": "找本地代表",
+        "type": "local-rep"
+      },
+      {
+        "title": "做标签",
+        "type": "label"
+      },
+      {
+        "title": "清关",
+        "type": "tax-customs"
+      }
+    ],
+    "last_verified": "2026-11-12",
+    "hs_codes": {
+      "status": "pending",
+      "items": []
+    }
+  }
+}
