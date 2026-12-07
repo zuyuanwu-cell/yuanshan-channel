@@ -99,6 +99,24 @@
       "official_url": "https://www.gov.uk/trade-tariff",
       "source_checked": "2026-11-02",
       "needs_review": false
+    },
+    {
+      "id": "uk-wales-wet-wipes-plastic-ban",
+      "name_zh": "威尔士含塑湿纸巾禁供",
+      "authority": "Welsh Government / OPSS",
+      "type": "packaging",
+      "mandatory": true,
+      "cost": "未知",
+      "time": "威尔士 2026-12-18；北爱 2027-05-18；英格兰 2027-05-19；苏格兰 2027-08-11",
+      "docs": [
+        "产品是否含塑料的供应商说明",
+        "无塑/可重复使用替代方案"
+      ],
+      "who": "向威尔士消费者供应湿纸巾、卸妆湿巾、化妆用片状面膜等的品牌/卖家",
+      "note": "2026-12-18起禁向威尔士消费者供含塑湿纸巾（含化妆片面膜）；B2B不受影响；英联邦其余地区稍后。",
+      "official_url": "https://www.gov.wales/ban-wet-wipes-containing-plastic-guidance-businesses",
+      "source_checked": "2026-12-07",
+      "needs_review": true
     }
   ],
   "steps": [
