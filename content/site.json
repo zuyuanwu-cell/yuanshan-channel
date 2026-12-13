@@ -336,104 +336,104 @@
   "rankingGaps": [
     {
       "platform": "aliexpress",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 公开搜索页 200 但仅约2KB，含 punish/captcha，无可入库商品列表；用户电脑离线无法走本机CDP；Apify连接器无用量查询工具，无法确认12月花费，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl公开页含punish/captcha，headless跳punish页，无列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.aliexpress.com/w/wholesale-beauty.html?SortType=total_tranpro_desc&SearchText=skincare"
     },
     {
       "platform": "temu",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 公开首页 200 但仅约3KB脚本空壳，无美妆热销商品列表；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl首页仅脚本空壳，headless跳no_access页，无列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.temu.com/"
     },
     {
       "platform": "mercado-livre",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 热销页 200 但为登录墙（Para continuar, acesse sua conta），无商品列表；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 热销页为登录墙，headless跳account-verification，无列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.mercadolivre.com.br/mais-vendidos/MLB1246"
     },
     {
       "platform": "tiktok-shop-sea",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 落到 Security Check/captcha 页，无商品列表；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl仅返回空壳/校验页，无商品列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://shop.tiktok.com/my"
     },
     {
       "platform": "tiktok-shop-us",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 落到 Security Check/captcha 页，无商品列表；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl仅返回空壳/校验页，无商品列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.tiktok.com/shop/us"
     },
     {
       "platform": "ebay",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl Beauty 页 HTTP 403（robot），无商品列表；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl Beauty页 HTTP 403（robot），无列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.ebay.com/b/Beauty/26395/bn_7000259855"
     },
     {
       "platform": "noon",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 美妆页连接失败（HTTP 000）；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl 美妆页连接失败（HTTP 000）；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.noon.com/uae-en/beauty-and-health/beauty/?sort%5Bby%5D=popularity&sort%5Bdir%5D=desc"
     },
     {
       "platform": "coupang",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 分类页 HTTP 403 Access Denied；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl 分类页 HTTP 403 Access Denied；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.coupang.com/np/categories/176422?listSize=60&sorter=saleCountDesc"
     },
     {
       "platform": "shopee-sg",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 公开首页含 captcha/login 标记，无美妆热销商品链接；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl首页含captcha/verify，headless跳登录校验页，无列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://shopee.sg/"
     },
     {
       "platform": "shopee-id",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 公开首页含 captcha/verify 标记，无美妆热销商品链接；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl首页含captcha/verify，无美妆热销商品；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://shopee.co.id/"
     },
     {
       "platform": "shopee-my",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 公开首页含 captcha/verify 标记，无美妆热销商品链接；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl首页无美妆热销商品链接（反爬拦截）；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://shopee.com.my/"
     },
     {
       "platform": "shopee-th",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 公开首页含 captcha/verify 标记，无美妆热销商品链接；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl首页无美妆热销商品链接（反爬拦截）；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://shopee.co.th/"
     },
     {
       "platform": "shopee-vn",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 公开首页含 captcha/verify 标记，无美妆热销商品链接；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl首页无美妆热销商品链接（反爬拦截）；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://shopee.vn/"
     },
     {
       "platform": "lazada-id",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 公开首页含 robot/verify 标记，无美妆热销商品链接；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl首页含Robot标记，headless跳punish页，无列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.lazada.co.id/"
     },
     {
       "platform": "lazada-th",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 公开首页只有首页推荐（非美妆热销榜口径），夹有 verify 标记；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl首页无美妆热销榜口径商品列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.lazada.co.th/"
     },
     {
       "platform": "wildberries",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 彩妆页 HTTP 498，搜索接口 403，无列表；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl彩妆页 HTTP 498，无列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.wildberries.ru/catalog/krasota/makiyazh/litso"
     },
     {
       "platform": "ozon",
-      "tried": "2026-12-09",
-      "reason": "12-09 箱侧 curl 类目页 HTTP 307 无正文，无列表；用户电脑离线无法走本机CDP；Apify用量无法确认，未调用。",
+      "tried": "2026-12-13",
+      "reason": "12-13 curl类目页 HTTP 307 无正文，无列表；PC不可达，B层未执行；Apify用量无法确认，未调用。",
       "source_url": "https://www.ozon.ru/category/krasota-i-zdorove-6500/?__rr=1"
     }
   ],
