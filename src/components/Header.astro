@@ -1,58 +1,66 @@
 ---
-import BrandMark from './BrandMark.astro';
 import { getSite } from '../lib/content';
 import { isActivePath, url } from '../lib/format';
-
 const site = getSite();
-const path = Astro.url.pathname;
+const labels: Record<string,string> = {'/news':'行业资讯','/compliance':'全球合规','/platforms':'平台导航','/hs-codes':'海关编码','/about':'关于我们'};
 ---
-
-<header class="site-header">
-  <div class="wrap inner">
-    <a class="brand" href={url("/")} aria-label={site.name}>
-      <BrandMark />
-      <span class="brand-text">
-        <strong>{site.channel}</strong>
-        <em>{site.brand}</em>
-      </span>
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="wordmark" href={url('/')} aria-label={site.name}>
+      <svg viewBox="0 0 60 48" width="53" fill="currentColor" aria-hidden="true">
+        <path d="M1 39C12 32 21 12 27 4L33 14Q17 39 1 39M11 40Q24 35 40 10Q49 29 59 37Q47 34 38 25Q25 39 11 40M21 41Q34 37 39 30Q46 37 58 40Q46 42 39 37Q30 41 21 41"/>
+      </svg>
+      <span>{site.channel}<small>YUANSHAN CHANNEL</small></span>
     </a>
-    <nav class="pill-nav" aria-label="主导航">
-      {
-        site.nav.map((item) => (
-          <a href={url(item.href)} aria-current={isActivePath(path, item.href) ? 'page' : undefined}>
-            {item.label}
-          </a>
-        ))
-      }
+    <nav aria-label="主导航">
+      {site.nav.filter(i=>i.href!='/subscribe').map(i=>
+        <a href={url(i.href)} aria-current={isActivePath(Astro.url.pathname,i.href)?'page':undefined}>{labels[i.href] ?? i.label}</a>)}
     </nav>
-    <div class="header-tools">
-      <div class="theme-switch" role="group" aria-label="颜色模式">
-        <button type="button" data-theme-value="dark" aria-pressed="true" aria-label="暗色模式，当前使用">
-          <span class="theme-long">暗色</span>
-          <span class="theme-short" aria-hidden="true">暗</span>
-        </button>
-        <button type="button" data-theme-value="light" aria-pressed="false" aria-label="切换为亮色模式">
-          <span class="theme-long">亮色</span>
-          <span class="theme-short" aria-hidden="true">亮</span>
-        </button>
-      </div>
-      <a class="header-cta" href={url(site.headerCta.href)}>{site.headerCta.label}</a>
+    <div class="mast-tools">
+      <button aria-label="站内搜索" id="open-finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.4"/><path d="m16 16 5 5"/></svg></button>
+      <button data-theme-value="dark" aria-label="暗色模式"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg></button>
+      <button data-theme-value="light" aria-label="亮色模式"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+      <a href={url('/subscribe')}><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg>订阅动态</a>
     </div>
   </div>
-  <script is:inline>
-    (function () {
-      var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-      var buttons = document.querySelectorAll("[data-theme-value]");
-      for (var i = 0; i < buttons.length; i++) {
-        var button = buttons[i];
-        var on = button.getAttribute("data-theme-value") === theme;
-        button.setAttribute("aria-pressed", on ? "true" : "false");
-        if (button.getAttribute("data-theme-value") === "light") {
-          button.setAttribute("aria-label", on ? "亮色模式，当前使用" : "切换为亮色模式");
-        } else {
-          button.setAttribute("aria-label", on ? "暗色模式，当前使用" : "切换为暗色模式");
-        }
-      }
-    })();
-  </script>
 </header>
+<dialog id="finder" aria-label="站内搜索" data-index={url('/search.json')}>
+  <form method="dialog"><input autofocus type="search" placeholder="搜索资讯、国家、平台或工具" aria-label="搜索内容" /><button type="button" aria-label="关闭搜索">×</button></form>
+  <div aria-live="polite"></div>
+</dialog>
+<script>
+  const finder = document.querySelector<HTMLDialogElement>('#finder')!;
+  const field = finder.querySelector('input')!;
+  const list = finder.querySelector('div')!;
+  let entries: string[][] = [];
+  function render() {
+    const words = field.value.toLowerCase().trim().split(/\s+/);
+    const results = entries.filter(row=>words.every(w=>row.join(' ').toLowerCase().includes(w)));
+    list.replaceChildren();
+    if (!results.length) list.textContent = '没有匹配内容，请换个关键词';
+    for(const [label,title,href] of results.slice(0,50)){
+      const a = document.createElement('a');
+      a.href=href;
+      const tag = document.createElement('small');
+      tag.textContent=label;
+      a.append(tag,title);
+      list.append(a);
+    }
+  }
+  document.querySelector('#open-finder')!.addEventListener('click',async()=>{
+    finder.showModal();
+    if(entries.length) return;
+    list.textContent='加载中…';
+    try{
+      entries = await (await fetch(finder.dataset.index!)).json();
+      render();
+    }catch{list.textContent='搜索索引加载失败，请稍后重试';}
+  });
+  field.oninput=render;
+  finder.querySelector('button')!.onclick=()=>finder.close();
+  finder.onsubmit=e=>{
+    e.preventDefault();
+    list.querySelector('a')?.click();
+  };
+  finder.onclick=e=>{if(e.target===finder) finder.close()};
+</script>

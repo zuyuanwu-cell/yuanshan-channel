@@ -4,6 +4,7 @@ import '@fontsource/noto-sans-sc/chinese-simplified-400.css';
 import '@fontsource/noto-sans-sc/chinese-simplified-700.css';
 import '@fontsource/noto-serif-sc/chinese-simplified-700.css';
 import '../styles/global.css';
+import '../styles/journal.css';
 import ContactDock from '../components/ContactDock.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -23,6 +24,9 @@ interface Props {
   published?: string;
   modified?: string;
   citation?: string;
+  section?: string;
+  keywords?: string[];
+  dataPath?: string;
   crumbs?: Crumb[];
   extraGraph?: unknown[];
 }
@@ -32,12 +36,12 @@ const {
   title,
   titleBrand = 'full',
   description = site.hero.lede,
-  image = '/media/hero/rules.webp',
+  image = '/editorial/cover.webp',
   ogType = 'website',
   noindex = false,
   published,
   modified,
-  citation,
+  citation, section, keywords, dataPath,
   crumbs = [],
   extraGraph = [],
 } = Astro.props;
@@ -61,7 +65,7 @@ const graph: Record<string, unknown>[] = [
     url: home,
     description: site.tagline,
     logo: logoUrl,
-    image: imageUrl,
+    image: absoluteUrl('/editorial/cover.webp',origin),
   },
   {
     '@type': 'WebSite',
@@ -71,14 +75,6 @@ const graph: Record<string, unknown>[] = [
     inLanguage: site.locale,
     description: metaDescription(site.hero.lede, 140),
     publisher: { '@id': orgId },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${pageUrl('/hs-codes', origin)}?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   },
   {
     '@type': 'WebPage',
@@ -94,7 +90,13 @@ const graph: Record<string, unknown>[] = [
 ];
 if (ogType === 'article' && title) {
   graph.push({
-    '@type': 'Article',
+    '@type': section ? 'NewsArticle' : 'Article',
+    '@id': canonical.href + '#article',
+    url: canonical.href,
+    articleSection: section,
+    keywords,
+    citation,
+    ...(dataPath ? {encoding:{'@type':'MediaObject',encodingFormat:'application/json',contentUrl:absoluteUrl(dataPath,origin)}} : {}),
     headline: title,
     description: summary,
     datePublished: published,
@@ -148,7 +150,7 @@ const umamiEnabled = Boolean(umamiUrl && umamiId);
         root.setAttribute("data-theme", theme);
         root.style.colorScheme = theme;
         var color = document.querySelector('meta[name="theme-color"]');
-        if (color) color.setAttribute("content", theme === "light" ? "#f3efe6" : "#09090b");
+        if (color) color.setAttribute("content", theme === "light" ? "#ffffff" : "#09090b");
         var scheme = document.querySelector('meta[name="color-scheme"]');
         if (scheme) scheme.setAttribute("content", theme);
       })();
@@ -158,6 +160,8 @@ const umamiEnabled = Boolean(umamiUrl && umamiId);
     <meta name="description" content={summary} />
     <meta name="robots" content={robots} />
     <meta name="author" content={site.brand} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={absoluteUrl('/rss.xml',origin)} />
+    {dataPath && <link rel="alternate" type="application/json" href={absoluteUrl(dataPath,origin)} />}
     <link rel="canonical" href={canonical.href} />
     <link rel="alternate" hreflang={site.locale} href={canonical.href} />
     <link rel="alternate" hreflang="x-default" href={canonical.href} />

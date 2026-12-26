@@ -36,8 +36,7 @@ function isRealDate(value) {
   return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 }
 
-function parseFrontmatter(file) {
-  const raw = fs.readFileSync(file, 'utf8');
+function parseFrontmatter(file, raw = fs.readFileSync(file, 'utf8')) {
   try {
     return matter(raw, {
       engines: {
@@ -191,9 +190,14 @@ let newsCount = 0;
 if (!fs.existsSync(newsDir)) {
   fail('缺少 content/news/');
 } else {
-  for (const fileName of fs.readdirSync(newsDir)) {
+  // Check a proposed article in memory without writing into the live content tree.
+  const proposal = process.argv[2] === '--preview-news' ? JSON.parse(fs.readFileSync(0,'utf8')) : null;
+  const files = new Set(fs.readdirSync(newsDir));
+  if (proposal) files.add(proposal.name);
+  for (const fileName of files) {
+    const preview = fileName === proposal?.name;
     const file = path.join(newsDir, fileName);
-    if (!fs.statSync(file).isFile()) {
+    if (!preview && !fs.statSync(file).isFile()) {
       fail(`${rel(file)}: news 目录里只放 Markdown 文件`);
       continue;
     }
@@ -201,7 +205,7 @@ if (!fs.existsSync(newsDir)) {
       fail(`${rel(file)}: 文件名须为 YYYY-MM-DD-slug.md`);
       continue;
     }
-    const parsed = parseFrontmatter(file);
+    const parsed = parseFrontmatter(file, preview ? proposal.markdown : undefined);
     if (!parsed) continue;
     const data = parsed.data;
     if (!data || typeof data !== 'object' || Array.isArray(data)) {

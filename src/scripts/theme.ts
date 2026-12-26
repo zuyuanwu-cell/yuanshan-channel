@@ -3,7 +3,7 @@ const STORAGE_KEY = 'yuanshan-theme';
 export type ThemeName = 'light' | 'dark';
 
 const THEME_COLOR: Record<ThemeName, string> = {
-  light: '#f3efe6',
+  light: '#ffffff',
   dark: '#09090b',
 };
 

@@ -135,7 +135,9 @@ Decap、OAuth 桥、Umami 的步骤见 [`deploy/ADMIN.md`](deploy/ADMIN.md)。
 
 榜单页的工厂引导文案在 `content/factory-promo.json`。`ctaHref` 为 `#contact` 时打开已有的洽谈合作浮层。
 
-Agent 读同一套 `/v1/` JSON。MCP 在 `mcp/server.mjs`（stdio，无依赖），工具只拉这些文件，不抓 HTML。
+独立编辑台、草稿 API 和 MCP 写稿接入见 [编辑台指南](docs/studio.md)。
+
+Agent 默认读同一套 `/v1/` JSON。MCP 在 `mcp/server.mjs`（stdio，无依赖），默认工具只拉这些文件，不抓 HTML。
 
 ```bash
 # 默认读 https://ys.tongzhoukuajing.com

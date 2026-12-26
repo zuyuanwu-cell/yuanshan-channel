@@ -1,4 +1,6 @@
 ---
+import { illustration } from '../../lib/editorial';
+import { htmlToText } from '../../lib/feed-filter.mjs';
 import Stamps from '../../components/Stamps.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import Base from '../../layouts/Base.astro';
@@ -15,6 +17,11 @@ const slug = Astro.params.slug;
 if (!slug) throw new Error('缺少资讯 slug');
 const item = getNewsBySlug(slug);
 if (!item) throw new Error(`找不到资讯 ${slug}`);
+const toc: string[] = [];
+const article = item.bodyHtml.replace(/<h2>(.*?)<\/h2>/gs, (_, heading) => {
+  toc.push(htmlToText(heading));
+  return '<h2 id="section-' + toc.length + '">' + heading + '</h2>';
+});
 const related = relatedNews(item);
 const ends = articleEndLinks(item);
 const showBanner = item.sample || item.needs_review;
@@ -24,8 +31,13 @@ const days = item.key_date ? daysFromToday(item.key_date.date) : null;
 <Base
   title={item.title}
   titleBrand="channel"
-  description={item.summary}
+  description={showBanner ? '待核实 · '+item.summary : item.summary}
   ogType="article"
+  image={illustration(item)}
+  section={site.categoryLabels[item.category]}
+  keywords={item.tags.map(t=>site.newsTags[t] ?? t)}
+  dataPath={`/v1/news/${item.slug}.json`}
+  noindex={item.sample}
   published={item.date}
   modified={item.checked}
   citation={item.source_url}
@@ -57,8 +69,12 @@ const days = item.key_date ? daysFromToday(item.key_date.date) : null;
     </div>
   </header>
   {showBanner && <p class="banner" role="note">{site.reviewBanner}</p>}
+  {toc.length>1 && <nav class="article-toc" aria-label="文章目录">
+    <strong>本文目录</strong>
+    {toc.map((t,i)=><a href={'#section-'+(i+1)}>{t}</a>)}
+  </nav>}
   <div class="detail-grid">
-    <article class="prose" set:html={item.bodyHtml} />
+    <article class="prose" set:html={article} />
     <aside class="source-card card">
       {item.key_date && days !== null && (
         <div class:list={['key-box', { past: days < 0 }]}>

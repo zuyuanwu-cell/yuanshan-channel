@@ -20,11 +20,14 @@ const quietNotes = site.social.filter((item) => !item.href.startsWith('https://'
             <em>{site.brand}</em>
           </span>
         </a>
+        <button class="mobile-contact" data-contact-open>{site.contact.collabLabel}</button>
         <p class="footer-tagline">{site.tagline}</p>
       </div>
       <nav class="footer-nav" aria-label="页脚导航">
         <p class="footer-kicker">栏目</p>
         <ul>
+          <li><a href={url('/rss.xml')}>RSS 订阅</a></li>
+          <li><a href={url('/v1.json')}>公开 API</a></li>
           {
             site.nav.map((item) => (
               <li>

@@ -31,7 +31,10 @@ parser.use({
   },
   walkTokens(token) {
     if ((token.type === 'link' || token.type === 'image') && typeof token.href === 'string') {
-      token.href = url(token.href);
+      // Only allow web, email and internal links in editorial Markdown.
+      const target = token.href.trim().replace(/[\u0000-\u0020]/g, '');
+      token.href = /^[a-z][a-z0-9+.-]*:/i.test(target) && !/^(https?:|mailto:)/i.test(target)
+        ? '' : url(token.href);
     }
   },
 });

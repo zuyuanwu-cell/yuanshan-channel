@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>远山频道 · 编辑工作台</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header><strong>远山频道</strong> <span>编辑工作台</span><button id="logout" hidden>退出</button></header>
+    <form id="login">
+      <small>YUANSHAN / STUDIO</small>
+      <h1>登录工作台</h1>
+      <p>使用编辑令牌审核稿件，或使用 Agent 令牌管理草稿。</p>
+      <input
+        id="token"
+        type="password"
+        autocomplete="current-password"
+        placeholder="访问令牌"
+        required
+        aria-label="访问令牌"
+      />
+      <button class="primary">进入工作台 →</button>
+    </form>
+    <main hidden>
+      <aside>
+        <div class="row">
+          <h2>文章库</h2>
+          <button id="new">＋ 新建</button>
+        </div>
+        <input id="search" placeholder="搜索标题或文章标识" type="search" aria-label="搜索文章" />
+        <div class="row">
+          <select id="filter" aria-label="文章状态">
+            <option value="">全部文章</option>
+            <option value="draft">待审草稿</option>
+            <option value="needs_review">待核实</option>
+            <option value="conflict">存在冲突</option></select
+          ><span id="count"></span>
+        </div>
+        <div id="list"></div>
+      </aside>
+      <section>
+        <small id="role"></small>
+        <h2 id="headline">请选择文章或新建草稿</h2>
+        <div id="edit" hidden>
+          <label>文章标识<input id="slug" placeholder="YYYY-MM-DD-example" /></label>
+          <label>Markdown · 含 YAML 元数据<textarea id="text" spellcheck="false"></textarea></label>
+          <details>
+            <summary>对照当前内容库原文</summary>
+            <pre></pre>
+          </details>
+          <div class="row actions">
+            <button id="validate">校验内容</button><button id="save" class="primary">保存草稿</button>
+            <button id="discard">丢弃草稿</button><button id="apply">审核并写入内容库</button>
+          </div>
+          <p>写入只更新本地 Markdown 文件。核对原始来源后，再通过 Git 构建发布。</p>
+        </div>
+      </section>
+    </main>
+    <output role="status"></output>
+  </body>
+</html>

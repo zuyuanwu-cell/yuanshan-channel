@@ -165,11 +165,11 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
     let q = params.get('q') || '';
     if (q) input.value = q;
 
-    function setPressed(attr: string, value: string) {
+    const setPressed = (attr: string, value: string) => {
       root.querySelectorAll(`[${attr}]`).forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.getAttribute(attr) === value));
       });
-    }
+    };
     setPressed('data-hs-country', country);
     setPressed('data-hs-ver', ver);
 

@@ -37,7 +37,7 @@ export const GET: APIRoute = ({ site }) => {
   const entries: Entry[] = [
     { loc: pageUrl('/', origin), lastmod: contentDate },
     { loc: pageUrl('/news', origin), lastmod: newsChecked },
-    ...getNews().map((item) => ({
+    ...getNews().filter(item=>!item.sample).map((item) => ({
       loc: pageUrl(`/news/${item.slug}`, origin),
       lastmod: laterDate([item.date, item.checked]),
     })),
