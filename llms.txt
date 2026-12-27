@@ -1,0 +1,55 @@
+# 同舟跨境·远山频道
+
+> 美妆日化的平台规则、目的国法规和热销结构，一页看完。 每条资讯都附来源链接。标了「待核实」的条目来自媒体或第三方转述，引用前打开原文。费用、排名和法规以官方页面为准。
+
+引用时请注明适用市场、核对日期和原始来源。区分发布日期与生效日期。sample 或 needs_review 为 true 的记录不可作为已核实依据。
+
+## 核心栏目
+- [跨境美妆法规指南](https://ys.tongzhoukuajing.com/guides/cross-border-cosmetics-regulations/)
+- [目的国合规](https://ys.tongzhoukuajing.com/compliance/)
+- [海关编码](https://ys.tongzhoukuajing.com/hs-codes/)
+- [热销榜](https://ys.tongzhoukuajing.com/rankings/)
+- [平台导航](https://ys.tongzhoukuajing.com/platforms/)
+- [关于本站](https://ys.tongzhoukuajing.com/about/)
+
+## 行业专题
+- [化妆品出海备案与市场准入](https://ys.tongzhoukuajing.com/topics/compliance/) · 65 篇
+- [各国化妆品禁限用成分](https://ys.tongzhoukuajing.com/topics/ingredients/) · 27 篇
+- [海外化妆品标签与功效宣称](https://ys.tongzhoukuajing.com/topics/labeling/) · 21 篇
+- [跨境电商平台佣金与保证金](https://ys.tongzhoukuajing.com/topics/fees/) · 17 篇
+- [美妆出口关税、清关与物流](https://ys.tongzhoukuajing.com/topics/customs/) · 9 篇
+- [跨境美妆商品上架与内容规则](https://ys.tongzhoukuajing.com/topics/listing/) · 26 篇
+- [跨境平台违规处罚与店铺考核](https://ys.tongzhoukuajing.com/topics/penalties/) · 10 篇
+
+## 公开数据
+- [海关编码与税率快照](https://ys.tongzhoukuajing.com/v1/hs-codes.json) · 按六位编码访问 /v1/hs-codes/{hs6}.json。引用 permalink、核验状态 verification、日期 verified_date 和来源 source_url。缺失税率不等于零，六位编码不能代替当地完整税号。
+每篇资讯的 JSON 包含 canonical、市场名称和 item。引用请链接 canonical 并核对 item.source_url。key_date 应按 label 解释，不一定是生效日期。
+合规清单按 market.items 逐项读取。保留 needs_review 标记，引用 permalink 和 official_url，source_checked 是来源核对日。
+- [各市场合规清单与 JSON 索引](https://ys.tongzhoukuajing.com/markets.txt)
+- [/v1.json](https://ys.tongzhoukuajing.com/v1.json)
+- [/v1/markets.json](https://ys.tongzhoukuajing.com/v1/markets.json)
+- [/v1/updates.json](https://ys.tongzhoukuajing.com/v1/updates.json)
+- [/rss.xml](https://ys.tongzhoukuajing.com/rss.xml)
+- [/sitemap.xml](https://ys.tongzhoukuajing.com/sitemap.xml)
+
+## 近期资讯
+- [TikTok Shop英国/欧盟跨境新店：可先不交保证金经营90天，但豁免期内回款统一为送达后30天（DD+30）](https://ys.tongzhoukuajing.com/news/2026-12-14-tiktok-shop-uk-eu-new-seller-deposit-waiver-90d/) · 核对于 2026-12-14 · [原始来源](https://seller.tiktokshopglobalselling.com/university/essay?knowledge_id=4149009154131728&shop_region=uk&identity=1)
+- [Shopee新加坡跨境12月18日起自取点/自提柜加限三边之和≤80cm，超尺寸包裹会被拦截](https://ys.tongzhoukuajing.com/news/2026-12-11-shopee-sg-sls-pickup-locker-size-limit/) · 核对于 2026-12-12 · [原始来源](https://shopee.cn/edu/article/29006)
+- [巴西ANVISA放松“色斑/淡斑”宣称：晒斑、痘印等5类来源可写，但标签广告要加粗印警示语](https://ys.tongzhoukuajing.com/news/2026-12-10-anvisa-mancha-despigmentante-claims/) · 核对于 2026-12-12 · [原始来源](https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-atualiza-entendimento-sobre-o-uso-do-termo-mancha-em-cosmeticos)
+- [TikTok Shop新加坡12月28日起美妆个护佣金上调：BXP 7.085%→8.72%，非BXP 9.810%→11.99%](https://ys.tongzhoukuajing.com/news/2026-12-09-tiktok-shop-sg-commission-beauty-dec28/) · 核对于 2026-12-09 · [原始来源](https://seller-sg.tiktok.com/university/essay?knowledge_id=2161524467910401&lang=en)
+- [TikTok Shop美国跨境：12月23日起直邮卖家基础保证金1500→3000美元，12月28日前没补齐会被撤直邮权限](https://ys.tongzhoukuajing.com/news/2026-12-08-tiktok-shop-us-direct-shipping-deposit-3000/) · 核对于 2026-12-08 · [原始来源](https://seller.tiktokglobalshop.com/university/essay?knowledge_id=4145812335904529&default_language=zh-CN&identity=1)
+- [TikTok Shop越南跨境：12月7日起买家原因退货，退程运费改由卖家承担](https://ys.tongzhoukuajing.com/news/2026-12-08-tiktok-shop-vn-buyer-fault-return-shipping/) · 核对于 2026-12-08 · [原始来源](https://seller.tiktokglobalshop.com/university/essay?knowledge_id=6837844781876993&from=new-and-updated&role=1&identity=1)
+- [Lazada 印尼包邮项目 FSM 佣金上调：Marketplace 今日起按新表计，LazMall 明年 1 月 1 日](https://ys.tongzhoukuajing.com/news/2026-12-07-lazada-id-fsm-commission/) · 核对于 2026-12-07 · [原始来源](https://sellercenter.lazada.co.id/helpcenter/s/faq/knowledge?categoryId=1000028259&m_station=BuyerHelp&questionId=1000150201)
+- [威尔士12月18日起禁向消费者供应含塑湿纸巾，化妆片面膜也在清单内](https://ys.tongzhoukuajing.com/news/2026-12-07-wales-wet-wipes-plastic-ban/) · 核对于 2026-12-07 · [原始来源](https://www.gov.wales/ban-wet-wipes-containing-plastic-guidance-businesses)
+- [新西兰12月31日起，按旧标准的化妆品不能再供货，含PFAS的进口和生产也截止](https://ys.tongzhoukuajing.com/news/2026-12-03-nz-cosmetic-group-standard-deadlines/) · 核对于 2026-12-03 · [原始来源](https://gazette.govt.nz/notice/id/2024-sl388)
+- [韩国防晒送审注意：SPF50+可以10人都用P8标准样品，SPF30不能只用P2](https://ys.tongzhoukuajing.com/news/2026-12-02-korea-mfds-func-review-qa-1342-03/) · 核对于 2026-12-03 · [原始来源](https://www.mfds.go.kr/brd/m_1060/view.do?seq=16036)
+- [药监局第113号：驱蚊酯2028年底起禁用于化妆品，三种着色剂可作染发剂](https://ys.tongzhoukuajing.com/news/2026-12-01-nmpa-113-ir3535-ban-hair-dyes/) · 核对于 2026-12-01 · [原始来源](https://www.nmpa.gov.cn/xxgk/ggtg/hzhpggtg/jmhzhptg/20261201093709152.html)
+- [美国化妆品工厂注册可公开查询：FDA上线门户，超2.1万条现行注册，有号不等于获批](https://ys.tongzhoukuajing.com/news/2026-11-30-fda-cosmetic-facility-registration-portal/) · 核对于 2026-12-01 · [原始来源](https://www.fda.gov/cosmetics/cosmetics-news-events/fda-launches-new-portal-cosmetic-product-facility-registrations)
+- [韩国化妆品标示广告指针定稿：含量须按成品计，双下巴、医疗器械等说法列入禁止示例](https://ys.tongzhoukuajing.com/news/2026-11-30-korea-mfds-label-ad-guideline-0086-08/) · 核对于 2026-12-01 · [原始来源](https://www.mfds.go.kr/brd/m_1060/view.do?seq=16018)
+- [海南离岛免税进口化妆品试点：专供免税店可免交国外已上市证明，2027年1月起试行两年](https://ys.tongzhoukuajing.com/news/2026-11-30-nmpa-114-hainan-dft-import-pilot/) · 核对于 2026-11-30 · [原始来源](https://www.nmpa.gov.cn/xxgk/ggtg/hzhpggtg/jmhzhptg/20261130150127138.html)
+- [韩国总理令第2176号：召回计划书5天改3天，AI假专家广告最高停12个月](https://ys.tongzhoukuajing.com/news/2026-11-26-korea-enforcement-rule-2176/) · 核对于 2026-11-29 · [原始来源](https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=292311)
+- [加拿大化妆品成分热列表11月更新：碱性紫4和碱性蓝7设限，PHMB喷雾禁用，聚合草不再例外](https://ys.tongzhoukuajing.com/news/2026-11-23-canada-hotlist-update/) · 核对于 2026-11-25 · [原始来源](https://www.canada.ca/en/health-canada/services/consumer-product-safety/cosmetics/cosmetic-ingredient-hotlist-prohibited-restricted-ingredients/changes.html)
+- [海关总署162号：12月1日起进口中文标签须与药监样稿一致，出口要填许可证和备案号](https://ys.tongzhoukuajing.com/news/2026-11-23-china-customs-162-label-export-filing/) · 核对于 2026-11-25 · [原始来源](http://www.customs.gov.cn/customs/2026-11/24/article_2026112410594082896.html)
+- [国家药监局批准首个染发类新原料二羟基吲哚：原料拿证不等于产品能马上上市](https://ys.tongzhoukuajing.com/news/2026-11-23-nmpa-first-hair-dye-new-ingredient/) · 核对于 2026-11-24 · [原始来源](https://www.nmpa.gov.cn/zwfw/sdxx/sdxxhzp/hzppjfb/20261123112420184.html)
+- [Shopee泰国快速配送计划结束：11月是最后考核月，三方仓少一档0.5%佣金，交接只留13:00](https://ys.tongzhoukuajing.com/news/2026-11-20-shopee-th-fast-shipping-ends/) · 核对于 2026-11-26 · [原始来源](https://shopee.cn/edu/article/23457)
+- [越南电商进口2027年3月起：单笔不超100万盾免关税，每人每年额度4800万盾；化妆品公告并不因此取消](https://ys.tongzhoukuajing.com/news/2026-11-20-vn-decree-417-ecommerce-customs/) · 核对于 2026-11-27 · [原始来源](https://vanban.chinhphu.vn/?classid=1&docid=220347&pageid=27160&typegroupid=4)

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>远山频道 · 新西兰</title>
+    <link>https://ys.tongzhoukuajing.com/subscribe/?markets=nz&amp;types=rules%2Cregulation</link>
+    <description>每条资讯都附来源链接。标了「待核实」的条目来自媒体或第三方转述，引用前打开原文。费用、排名和法规以官方页面为准。 公开只读，不是法律意见，也不代替来源原文。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 26 Oct 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://ys.tongzhoukuajing.com/v1/markets/nz/types/rules+regulation.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>新西兰12月31日起，按旧标准的化妆品不能再供货，含PFAS的进口和生产也截止</title>
+      <link>https://ys.tongzhoukuajing.com/news/2026-12-03-nz-cosmetic-group-standard-deadlines/</link>
+      <guid isPermaLink="false">2026-12-03-nz-cosmetic-group-standard-deadlines</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <description>新西兰化妆品组合标准修订已于2026年1月1日实施。按旧标准的产品可供应至12月31日；含PFAS的进口和生产同日截止，供应可到2027年12月31日。库存须按规定期限处置。</description>
+    </item>
+  </channel>
+</rss>
