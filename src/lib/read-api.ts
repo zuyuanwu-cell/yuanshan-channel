@@ -226,6 +226,8 @@ export function directoryDocument() {
     ],
     content_types: CONTENT_TYPES.map((id) => ({ id, label_zh: id === 'rules' ? '平台规则' : id === 'regulation' ? '市场法规' : '热销榜' })),
     paths: {
+      hs_codes: '/v1/hs-codes.json',
+      hs_code: '/v1/hs-codes/{hs6}.json',
       markets: '/v1/markets.json',
       updates: '/v1/updates.json',
       news: '/v1/news/{slug}.json',

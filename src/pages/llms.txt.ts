@@ -27,6 +27,7 @@ export const GET: APIRoute = ({ site, url }) => {
     ...topics().map((t) => `- [${t.title}](${link(t.path)}) · ${t.articles.length} 篇`),
     '',
     '## 公开数据',
+    `- [海关编码与税率快照](${link('/v1/hs-codes.json')}) · 按六位编码访问 /v1/hs-codes/{hs6}.json。引用 permalink、核验状态 verification、日期 verified_date 和来源 source_url。缺失税率不等于零，六位编码不能代替当地完整税号。`,
     '每篇资讯的 JSON 包含 canonical、市场名称和 item。引用请链接 canonical 并核对 item.source_url。key_date 应按 label 解释，不一定是生效日期。',
     '合规清单按 market.items 逐项读取。保留 needs_review 标记，引用 permalink 和 official_url，source_checked 是来源核对日。',
     `- [各市场合规清单与 JSON 索引](${link('/markets.txt')})`,

@@ -35,6 +35,7 @@ interface Props {
 }
 
 const site = getSite();
+const release = process.env.GITHUB_SHA;
 const {
   title,
   titleBrand = 'full',
@@ -162,6 +163,7 @@ const umamiEnabled = Boolean(umamiUrl && umamiId);
         if (scheme) scheme.setAttribute("content", theme);
       })();
     </script>
+    {release && /^[a-f0-9]{40}$/.test(release) && <meta name="release" content={release} />}
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={summary} />

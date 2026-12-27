@@ -25,6 +25,33 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Envelope"
+  /v1/hs-codes.json:
+    get:
+      operationId: listTariffs
+      summary: Beauty and home care tariff snapshot with source and verification labels
+      responses:
+        "200":
+          description: All tariff rows and verification legend
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tariffs"
+  /v1/hs-codes/{hs6}.json:
+    get:
+      operationId: lookupHsCodes
+      summary: Tariff records for one six-digit HS code
+      parameters:
+        - name: hs6
+          in: path
+          required: true
+          schema: { type: string, pattern: "^[0-9]{6}$" }
+      responses:
+        "200":
+          description: Market-specific rows. Missing rates do not imply exemption.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tariffs"
   /v1/markets.json:
     get:
       operationId: listMarkets
@@ -222,6 +249,27 @@ components:
       schema: { type: string, enum: ["1"] }
       description: Client-side. Include scope=global rankings when markets is set.
   schemas:
+    Tariffs:
+      type: object
+      properties:
+        version: { type: string }
+        disclaimer: { type: string }
+        legend: { type: object, additionalProperties: { type: string } }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              country_code: { type: string }
+              product_zh: { type: string }
+              hs6: { type: string }
+              national_code: { type: string, nullable: true }
+              import_duty: { type: string, nullable: true }
+              vat_or_gst: { type: string, nullable: true }
+              permalink: { type: string, format: uri }
+              source_url: { type: string, nullable: true }
+              verification: { type: string }
+              verified_date: { type: string, nullable: true }
     Envelope:
       type: object
       required: [api, access, auth, generated, disclaimer, kind]

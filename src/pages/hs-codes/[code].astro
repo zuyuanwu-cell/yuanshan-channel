@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getComplianceCountry, getHsCodesDataset } from '../../lib/content';
+import { tariffGroups, tariffAnchor, tariffNote } from '../../lib/tariffs';
+import { absoluteUrl } from '../../lib/seo';
+import { url } from '../../lib/format';
+
+export function getStaticPaths(){
+  return tariffGroups().filter(g=>g.markets>1).map(group=>({params:{code:group.code},props:{group}}));
+}
+const {group}=Astro.props;
+const {code,rows,products,markets,label,href}=group;
+const data=getHsCodesDataset();
+const title=label+' HS '+code+' 各市场海关编码与税率';
+const description=`HS ${code} 覆盖${markets}个国家和地区，收录${products.join('、')}的当地税号、进口关税和增值税资料，附来源、核对日期与核验状态。`;
+const api='/v1/hs-codes/'+code+'.json';
+const origin=Astro.site??Astro.url;
+const canonical=absoluteUrl(href,origin);
+const dataset={
+  '@type':'Dataset','@id':canonical+'#data',name:title,description,url:canonical,
+  version:data.version,inLanguage:'zh-CN',keywords:[code,...products],
+  creator:{'@id':absoluteUrl('/',origin)+'#organization'},
+  distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:absoluteUrl(api,origin)}
+};
+const countries=[...new Map(rows.map(row=>[row.country_code,row.country])).entries()];
+const related = tariffGroups().filter(g=>g.code!==code && (g.code.slice(0,4)===code.slice(0,4) || g.products.some(p=>products.includes(p))));
+---
+<Base title={title} description={description} dataPath={api} mainEntity={dataset['@id']} extraGraph={[dataset]}
+  crumbs={[{name:'首页',href:'/'},{name:'海关编码',href:'/hs-codes'},{name:label,href}]}>
+  <header class="page-head">
+    <a class="kicker" href={url('/hs-codes')}>← 全部海关编码</a>
+    <h1>{title}</h1>
+    <p class="lede">{description}</p>
+    <p class="version">资料版本 {data.version} · {tariffNote}</p>
+    <a class="text-link" href={url(api)}>查看该编码的 JSON 数据 ↗</a>
+  </header>
+  <nav aria-label="按市场定位">
+    {countries.map(([cc,name])=><a href={'#market-'+cc}>{name}</a>)}
+  </nav>
+  <div id="data">
+    {countries.map(([cc,name])=><section id={'market-'+cc}>
+      <header>
+        <h2>{name}</h2>
+        {getComplianceCountry(cc) && <a href={url('/compliance/'+cc)}>当地合规清单 →</a>}
+      </header>
+      {rows.filter(row=>row.country_code===cc).map(row=>
+        <article id={tariffAnchor(row)}>
+          <div>
+            <h3>{row.product_zh}</h3>
+            <p>{row.product_en}</p>
+            <strong>{data.verification_legend[row.verification]}</strong>
+          </div>
+          <dl>
+            <div><dt>当地税号</dt><dd>{row.national_code||'未提供'}</dd></div>
+            <div><dt>进口关税</dt><dd>{row.import_duty||'未提供'}</dd></div>
+            <div><dt>增值税 / 消费税</dt><dd>{row.vat_or_gst||'未提供'}</dd></div>
+            {row.fta_china && <div><dt>对华优惠</dt><dd>{row.fta_china}</dd></div>}
+            {row.export_rebate && <div><dt>出口退税</dt><dd>{row.export_rebate}</dd></div>}
+            {row.other_tax_notes && <div><dt>备注</dt><dd>{row.other_tax_notes}</dd></div>}
+          </dl>
+          <footer>
+            {row.source_url && <a href={row.source_url} target="_blank" rel="noreferrer">{row.source_type||'原始资料'} ↗</a>}
+            {row.verified_date && <p>核对日期 {row.verified_date}</p>}
+            <a href={'#'+tariffAnchor(row)}>本条链接</a>
+          </footer>
+        </article>)}
+    </section>)}
+  </div>
+  <nav aria-label="相关编码">
+    <a href={url('/hs-codes')}>全部编码</a>
+    {related.map(g=><a href={url(g.href)}>{g.code} {g.label}</a>)}
+  </nav>
+</Base>
+<style>
+  nav,section header{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px}
+  nav{margin:24px 0;background:var(--card-2);padding:20px;border-radius:12px}
+  nav a,section a{color:var(--accent);text-underline-offset:4px;font-size:14px}
+  section,article{scroll-margin-top:140px;overflow-wrap:anywhere}
+  :target>header h2,article:target h3{color:var(--accent)}
+  section header{padding:24px 0 16px;border-bottom:2px solid var(--accent);justify-content:space-between}
+  article{display:grid;grid-template-columns:1fr 2fr 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:23px}h3{font-size:18px}
+  p,dt,strong{font-size:14px;color:var(--muted)}
+  .version{margin:12px 0}
+  dl,dd{margin:0}
+  dl div{display:grid;grid-template-columns:120px 1fr;padding-bottom:5px}
+  @media(max-width:760px){article{grid-template-columns:1fr;gap:14px}dl div{grid-template-columns:110px 1fr}}
+</style>

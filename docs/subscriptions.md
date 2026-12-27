@@ -29,6 +29,8 @@ RSS 文件扩展名是 `.xml`（RSS 2.0），方便静态托管按 XML 返回。
 | 路径 | 内容 |
 | --- | --- |
 | `GET /v1.json` | 目录、筛选约定、以后的密钥形状 |
+| `GET /v1/hs-codes.json` | 美妆家清税则资料及核验状态图例 |
+| `GET /v1/hs-codes/{hs6}.json` | 指定六位 HS 编码下的市场条目和引用链接 |
 | `GET /v1/markets.json` | 市场 id、中文名、地区 |
 | `GET /v1/updates.json` | 资讯和榜单更新索引 |
 | `GET /v1/news/{slug}.json` | 单条资讯 |
@@ -62,7 +64,7 @@ OpenAPI 摘要：[`v1.openapi.yaml`](v1.openapi.yaml)。
 
 ## MCP
 
-`mcp/server.mjs` 是第二入口，stdio，没有依赖。工具 `list_markets`、`get_compliance`、`search_updates`、`get_ranking` 只请求上面的 JSON。
+`mcp/server.mjs` 是第二入口，stdio，没有依赖。工具 `list_markets`、`get_compliance`、`search_updates`、`get_ranking`、`lookup_hs_codes` 只请求上面的 JSON。
 
 ```json
 {
@@ -77,6 +79,8 @@ OpenAPI 摘要：[`v1.openapi.yaml`](v1.openapi.yaml)。
 ```
 
 默认拉取 `https://ys.tongzhoukuajing.com`。本地构建用 `YUANSHAN_V1_DIR` 指到含 `v1/` 的目录（宝塔构建是 `dist`，GitHub Pages 构建是 `dist/yuanshan-channel`）。GitHub Pages 线上把 `YUANSHAN_API_BASE` 设为 `https://zuyuanwu-cell.github.io/yuanshan-channel`。
+
+`lookup_hs_codes` 使用六位编码，例如 `{"code":"330300","market":"us"}`。市场可省略，默认最多返回 20 条，limit 上限 100。引用时保留 permalink、source_url、verified_date 和 verification 状态。税率留空不能解释为免税，实际申报请核对官方税则。
 
 `search_updates` 必须带 `markets`、`since`、`query` 之一，或者把 `types` 收窄到不足三类。否则拒绝，避免无筛选的全库导出。
 

@@ -3,7 +3,7 @@ import Flag from '../../components/Flag.astro';
 import ServiceHint from '../../components/ServiceHint.astro';
 import Base from '../../layouts/Base.astro';
 import { getHsCodesDataset } from '../../lib/content';
-import { flagImgHtml } from '../../lib/flags';
+import { tariffGroups, tariffNote } from '../../lib/tariffs';
 import { url } from '../../lib/format';
 
 const data = getHsCodesDataset();
@@ -25,34 +25,12 @@ const countries = countryOrder.map((cc) => ({
   rows: data.countries[cc].rows,
 }));
 
-const payload = {
-  items: data.items.map((it) => ({
-    country: it.country,
-    country_code: it.country_code,
-    flag_html: flagImgHtml(it.country_code, 'flag-img flag-img--md hs-flag-img'),
-    product_zh: it.product_zh,
-    product_en: it.product_en,
-    hs6: it.hs6 ?? '',
-    national_code: it.national_code ?? '',
-    description_zh: it.description_zh ?? '',
-    official_description: it.official_description ?? '',
-    import_duty: it.import_duty ?? '',
-    vat_or_gst: it.vat_or_gst ?? '',
-    other_tax_notes: it.other_tax_notes ?? '',
-    fta_china: it.fta_china ?? '',
-    export_rebate: it.export_rebate ?? '',
-    source_url: it.source_url ?? '',
-    source_type: it.source_type ?? '',
-    verification: it.verification,
-    verified_date: it.verified_date ?? '',
-  })),
-  legend: data.verification_legend,
-};
+const groups = tariffGroups();
 const legendEntries = Object.entries(data.verification_legend);
-const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
 ---
 
 <Base
+  dataPath="/v1/hs-codes.json"
   title="美妆家清出口 HS 编码与税率查询"
   description="按品类/编码/国家查美妆与家清税则；查不到的税率留空不编造。"
   crumbs={[
@@ -63,11 +41,11 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
   <header class="page-head hs-head">
     <p class="kicker"><a href={url('/compliance')}>← 国家合规速查</a></p>
     <h1>美妆与家清海关编码</h1>
-    <p class="lede">美妆与家清日化 · {data.products_count} 个品类 × {countries.length} 个国家/地区 · 共 {data.items.length} 条。查不到的税率留空，不编造。</p>
+    <p class="lede">美妆与家清日化 · {data.products_count} 个品类 × {countries.length} 个国家/地区 · 共 {data.items.length} 条。资料版本 {data.version}。{tariffNote}</p>
   </header>
 
   <div class="hs-layout">
-  <div class="hs-browser" data-hs-browser>
+  <div class="hs-browser" data-hs-browser data-api={url("/v1/hs-codes.json")}>
     <div class="hs-search-sticky">
       <label class="hs-search-box" for="hs-q">
         <span class="hs-search-icon" aria-hidden="true">⌕</span>
@@ -107,7 +85,29 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
       }
     </div>
 
+    <section data-directory>
+      <h2>按 HS 六位编码查税则</h2>
+      <div class="code-directory">
+        {groups.filter(g=>g.markets>1).map(g=>
+          <a href={url(g.href)}>
+            <strong>{g.code}</strong>
+            <span>{g.products.join('、')}</span>
+            <small>{g.markets} 个市场 →</small>
+          </a>
+        )}
+      </div>
+      <h2>单一市场资料</h2>
+      {groups.filter(g=>g.markets===1).map(g=>
+        <article id={'hs-'+g.code}>
+          <h3>{g.code} · {g.label}</h3>
+          {g.rows.map(row=><div>
+            <p>{row.country} · 当地税号 {row.national_code||'未提供'} · 进口关税 {row.import_duty||'未提供'} · 增值税 / 消费税 {row.vat_or_gst||'未提供'}</p>
+            <p>{data.verification_legend[row.verification]} · {row.verified_date} {row.source_url && <a href={row.source_url} rel="noreferrer">查看来源 ↗</a>}</p>
+          </div>)}
+        </article>)}
+    </section>
     <div class="hs-results" data-hs-results aria-live="polite"></div>
+    <button data-more class="chip" hidden>加载更多</button>
     <p class="hs-empty card" data-hs-empty hidden>没有匹配的编码。试试别的品类或国家名。</p>
   </div>
   <ServiceHint
@@ -120,38 +120,22 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
   />
   </div>
 
-  <script id="hs-payload" type="application/json" set:html={payloadJson} />
+
   <script>
+    import { flagImgHtml } from '../../lib/flags';
+    import type { HsCodeItem } from '../../lib/content';
     const root = document.querySelector('[data-hs-browser]');
-    const raw = document.getElementById('hs-payload');
-    if (!root || !raw?.textContent) throw new Error('hs browser missing');
+    if (!(root instanceof HTMLElement)) throw new Error('hs browser missing');
+    const api = root.dataset.api!;
+    const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+    const directory = root.querySelector<HTMLElement>('[data-directory]')!;
 
-    type HsItem = {
-      country: string;
-      country_code: string;
-      flag_html: string;
-      product_zh: string;
-      product_en: string;
-      hs6: string;
-      national_code: string;
-      description_zh: string;
-      official_description: string;
-      import_duty: string;
-      vat_or_gst: string;
-      other_tax_notes: string;
-      fta_china: string;
-      export_rebate: string;
-      source_url: string;
-      source_type: string;
-      verification: string;
-      verified_date: string;
-    };
-
-    const payload = JSON.parse(raw.textContent) as {
-      items: HsItem[];
-      legend: Record<string, string>;
-    };
-
+    type HsItem = HsCodeItem & {permalink:string};
+    type Payload = {items: HsItem[]; legend: Record<string,string>};
+    let payload: Payload | undefined;
+    let loading = false;
+    let limit = 40;
+    const initial = root.querySelector('[data-hs-count]')!.textContent;
     const resultsEl = root.querySelector('[data-hs-results]') as HTMLElement;
     const emptyEl = root.querySelector('[data-hs-empty]') as HTMLElement;
     const countEl = root.querySelector('[data-hs-count]') as HTMLElement;
@@ -181,7 +165,7 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
       else next.searchParams.set('ver', ver);
       if (!q) next.searchParams.delete('q');
       else next.searchParams.set('q', q);
-      history.replaceState(null, '', next.pathname + next.search);
+      history.replaceState(null, '', next.pathname + next.search + next.hash);
     }
 
     function host(u: string) {
@@ -226,8 +210,9 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
       const duty = item.import_duty || '—';
       const vat = item.vat_or_gst || '—';
       const code = item.national_code || item.hs6 || '—';
-      const legend = payload.legend[item.verification] || item.verification;
+      const legend = payload!.legend[item.verification] || item.verification;
       const details = [
+        `<div><dt>引用</dt><dd><a href="${escapeHtml(new URL(item.permalink).pathname+new URL(item.permalink).hash)}">查看对应税则条目</a></dd></div>`,
         item.description_zh &&
           `<div><dt>说明</dt><dd>${escapeHtml(item.description_zh)}${
             item.official_description
@@ -246,9 +231,9 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
         .filter(Boolean)
         .join('');
 
-      return `<details class="hs-card card" data-hs-card style="--i:${i}">
+      return `<details class="hs-card card" data-hs-card style="--i:${Math.min(i, 8)}">
         <summary>
-          <span class="hs-flag" aria-hidden="true">${item.flag_html}</span>
+          <span class="hs-flag" aria-hidden="true">${flagImgHtml(item.country_code,'flag-img flag-img--md hs-flag-img')}</span>
           <span class="hs-main">
             <strong>${escapeHtml(item.product_zh)}</strong>
             <em>${escapeHtml(item.country)}</em>
@@ -268,23 +253,51 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
       </details>`;
     }
 
-    function render() {
+    async function render(extend = false) {
+      if (!extend) limit = 40;
+      const filtering = country !== 'all' || ver !== 'all' || !!q;
+      clearBtn.hidden = !q;
+      syncUrl();
+      if (!filtering) {
+        resultsEl.replaceChildren();
+        directory.hidden = false;
+        emptyEl.hidden = more.hidden = true;
+        countEl.textContent = initial;
+        return;
+      }
+      if (!payload) {
+        countEl.textContent = '正在加载税则数据…';
+        if (loading) return;
+        loading = true;
+        try {
+          const res = await fetch(api);
+          if (!res.ok) throw Error('HS dataset unavailable');
+          payload = await res.json() as Payload;
+        } catch {
+          countEl.textContent = '加载失败，请重试或在下方按编码查阅';
+          return;
+        } finally { loading = false; }
+        void render();
+        return;
+      }
+      directory.hidden = true;
       const list = payload.items.filter(matches);
-      const shown = list.slice(0, 400);
+      const shown = list.slice(0, limit);
+      more.hidden = list.length <= shown.length;
       countEl.textContent =
         list.length > shown.length ? `共 ${list.length} 条，显示前 ${shown.length} 条` : `共 ${list.length} 条`;
-      clearBtn.hidden = !q;
       emptyEl.hidden = list.length > 0;
-      resultsEl.innerHTML = shown.map(card).join('');
-      resultsEl.querySelectorAll('[data-hs-card]').forEach((el) => {
+      if (!extend) resultsEl.replaceChildren();
+      resultsEl.insertAdjacentHTML('beforeend', shown.slice(resultsEl.childElementCount).map(card).join(''));
+      resultsEl.querySelectorAll('[data-hs-card]:not(.is-in)').forEach((el) => {
         if (reduceMotion) el.classList.add('is-in');
         else {
           el.classList.remove('is-in');
           requestAnimationFrame(() => el.classList.add('is-in'));
         }
       });
-      syncUrl();
     }
+    more.onclick = () => { limit += 40; void render(true); };
 
     root.querySelectorAll('[data-hs-country]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -317,3 +330,15 @@ const payloadJson = JSON.stringify(payload).replace(/</g, '\\u003c');
     render();
   </script>
 </Base>
+
+<style>
+  [data-directory] h2{font-size:21px;margin:24px 0 16px}
+  .code-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:14px}
+  .code-directory a,[data-directory] article{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;scroll-margin-top:200px}
+  .code-directory a:hover{border-color:var(--accent)}
+  .code-directory strong,[data-directory] article a{color:var(--accent)}
+  .code-directory small{margin-top:auto;color:var(--muted)}
+  [data-directory] article{margin-bottom:12px}
+  [data-directory] article h3{font-size:17px}
+  [data-more][hidden],[data-directory][hidden]{display:none}
+</style>

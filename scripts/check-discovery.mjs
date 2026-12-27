@@ -109,3 +109,36 @@ assert.deepEqual(
   '从首页无法通过静态链接到达',
 );
 console.log(`已核对 ${topics} 个专题、${countries} 个市场、${entries} 项来源和锚点，站点地图内无孤立页`);
+
+const tariffs = JSON.parse(read('v1/hs-codes.json'));
+assert.ok(tariffs.items.length > 0 && llms.includes(home + 'v1/hs-codes.json'));
+const documents = new Map();
+const tariffUrls = new Set();
+for (const [code, rows] of Object.entries(Object.groupBy(tariffs.items, (row) => row.hs6))) {
+  assert.match(code, /^\d{6}$/);
+  const file = 'v1/hs-codes/' + code + '.json';
+  const group = JSON.parse(read(file));
+  assert.deepEqual(group.items, rows);
+  for (const row of rows) {
+    assert.ok(!tariffUrls.has(row.permalink), row.permalink);
+    tariffUrls.add(row.permalink);
+    const [page, anchor] = row.permalink.split('#');
+    assert.ok(links.includes(page) && anchor, row.permalink);
+    if (!documents.has(page)) {
+      const html = read(page.slice(home.length) + 'index.html');
+      documents.set(page, html);
+      if (page !== home + 'hs-codes/') {
+        const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])[
+          '@graph'
+        ];
+        const dataset = graph.find((n) => n['@type'] === 'Dataset');
+        assert.equal(dataset.distribution.contentUrl, home + file);
+        assert.equal(dataset.version, tariffs.version);
+      }
+    }
+    const html = documents.get(page);
+    assert.ok(html.includes('id="' + anchor + '"'), row.permalink);
+    assert.ok(html.includes(tariffs.legend[row.verification]), row.verification);
+  }
+}
+console.log('已核对税则 API 与静态页面的 ' + tariffUrls.size + ' 个对应条目');

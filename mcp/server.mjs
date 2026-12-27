@@ -77,6 +77,20 @@ const tools = [
     },
   },
   {
+    name: 'lookup_hs_codes',
+    description: '查询美妆家清 HS 六位编码的市场税则快照。请保留核验状态、日期与来源，空值不代表免税。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        code: { type: 'string', pattern: '^[0-9]{6}$' },
+        market: { type: 'string', description: '市场代码，例如 us 或 eu' },
+        limit: { type: 'integer', minimum: 1, maximum: 100 },
+      },
+      required: ['code'],
+      additionalProperties: false,
+    },
+  },
+  {
     name: 'search_updates',
     description:
       'Search published news and ranking updates. Requires markets, since (YYYY-MM-DD), query, or a narrowed types list (rules, regulation, rankings). Does not return the unfiltered index. Reads /v1/updates.json and applies the same filter as the site.',
@@ -132,6 +146,14 @@ async function callTool(name, args) {
   if (name === 'get_compliance') {
     const market = safeSegment(input.market, 'market');
     return loadJson(`/v1/markets/${market}/compliance.json`);
+  }
+  if (name === 'lookup_hs_codes') {
+    const code = String(input.code ?? '');
+    if (!/^[0-9]{6}$/.test(code)) throw Error('请提供六位 HS 编码');
+    const market = input.market ? safeSegment(input.market, 'market') : '';
+    const doc = await loadJson('/v1/hs-codes/' + code + '.json');
+    const rows = doc.items.filter(row => !market || row.country_code === market);
+    return { ...doc, total: rows.length, items: rows.slice(0,clampLimit(input.limit)) };
   }
   if (name === 'search_updates') {
     const scoped = assertScopedRead({

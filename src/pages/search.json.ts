@@ -1,3 +1,4 @@
+import { tariffGroups } from '../lib/tariffs';
 import { topics } from '../lib/topics';
 import { getCompliance, getNews, getPlatforms, getSite } from '../lib/content';
 import { url } from '../lib/format';
@@ -6,6 +7,7 @@ export function GET() {
   return Response.json([
     ...site.nav.map((i) => ['导航', i.label, url(i.href)]),
     ['指南', '跨境美妆法规怎么查', url('/guides/cross-border-cosmetics-regulations')],
+    ...tariffGroups().map(g=>['海关编码',g.code+' '+g.label,url(g.href),g.products.join(' ')]),
     ...topics().map((t) => ['专题', t.title, url(t.path), t.label + ' ' + t.intro]),
     ...getNews()
       .filter((n) => !n.sample)

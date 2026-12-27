@@ -690,3 +690,8 @@ body::before {
     transition: none;
   }
 }
+
+/* Keep the tariff search controls below the sticky site navigation. */
+.hs-search-sticky {top:85px;background:var(--bg)}
+@media (max-width:960px){.hs-search-sticky{top:112px}}
+@media (max-width:760px){.hs-search-sticky{top:69px}}

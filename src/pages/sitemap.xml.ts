@@ -1,3 +1,4 @@
+import { tariffGroups } from '../lib/tariffs';
 import { topics } from '../lib/topics';
 import type { APIRoute } from 'astro';
 import {
@@ -56,6 +57,7 @@ export const GET: APIRoute = ({ site }) => {
       loc: pageUrl(`/compliance/${country.country}`, origin),
       lastmod: complianceUpdated(country),
     })),
+    ...tariffGroups().filter(g=>g.markets>1).map(g=>({loc:pageUrl(g.href,origin), lastmod:hsVersion})),
     { loc: pageUrl('/hs-codes', origin), lastmod: hsVersion ?? siteUpdated },
     { loc: pageUrl('/rankings', origin), lastmod: captured ?? siteUpdated },
     ...latestRankingByPlatform().map((ranking) => ({
