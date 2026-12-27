@@ -5,11 +5,11 @@ import Flag from '../../components/Flag.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import ServiceHint from '../../components/ServiceHint.astro';
 import Base from '../../layouts/Base.astro';
-import { complianceTypeLabels, getCompliance, getComplianceCountry, newsForCountry } from '../../lib/content';
+import { complianceUpdated, complianceTypeLabels, getCompliance, getComplianceCountry, newsForCountry } from '../../lib/content';
 import { matchDoc } from '../../lib/doc-templates';
 import { formatDate, url } from '../../lib/format';
 import { REGULATION_DIGEST, countryGuide } from '../../lib/hubs';
-import { compliancePageSeo } from '../../lib/seo';
+import { compliancePageSeo, pageUrl } from '../../lib/seo';
 
 export function getStaticPaths() {
   return getCompliance().map((c) => ({ params: { cc: c.country } }));
@@ -20,6 +20,25 @@ const news = newsForCountry(c.country);
 const items = [...c.items].sort((a, b) => Number(b.mandatory) - Number(a.mandatory));
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 const seo = compliancePageSeo(c);
+const canonical = pageUrl('/compliance/'+c.country, Astro.site ?? Astro.url);
+const updated = complianceUpdated(c);
+const pending = items.filter(it => it.needs_review).length;
+const checklist = {
+  '@type': 'ItemList',
+  '@id': canonical+'#checklist',
+  name: c.name_zh+'美妆合规清单',
+  numberOfItems: items.length,
+  itemListElement: items.map((it,i) => ({
+    '@type':'ListItem', position:i+1,
+    item: {
+      '@type':'CreativeWork', url:canonical+'#'+it.id,
+      name:it.name_zh,
+      description:[it.needs_review?'待核实':'', it.mandatory?'必须':'建议',it.authority,it.who].filter(Boolean).join(' · '),
+      citation:it.official_url,
+      inLanguage:'zh-CN',
+    }
+  }))
+};
 const previewIds = new Set<string>();
 let docCount = 0;
 for (const item of items) {
@@ -34,7 +53,11 @@ for (const item of items) {
 <Base
   title={seo.title}
   titleBrand="channel"
-  description={seo.description}
+  description={pending ? `含 ${pending} 项待核实内容。${seo.description}` : seo.description}
+  dataPath={`/v1/markets/${c.country}/compliance.json`}
+  mainEntity={checklist['@id']}
+  modified={updated}
+  extraGraph={[checklist]}
   crumbs={[
     { name: '首页', href: '/' },
     { name: '合规', href: '/compliance' },
@@ -43,11 +66,12 @@ for (const item of items) {
 >
   <header class="page-head">
     <p class="kicker"><a href={url('/compliance')}>← 国家合规速查</a></p>
-    <h1><Flag cc={c.country} size="lg" class="cc-flag-lg" /> {c.name_zh}合规</h1>
+    <h1><Flag cc={c.country} size="lg" class="cc-flag-lg" /> {c.name_zh}美妆合规清单</h1>
     <p class="lede">{c.summary}</p>
-    <p class="updated-line"><span class="live-dot" aria-hidden="true"></span>核实于 <time datetime={c.last_verified}>{formatDate(c.last_verified)}</time>
-      {guide && <> · 更新于 <time datetime={guide.updated}>{formatDate(guide.updated)}</time></>}
+    <p class="updated-line"><span class="live-dot" aria-hidden="true"></span>清单核对日期 <time datetime={c.last_verified}>{formatDate(c.last_verified)}</time>
+      {updated !== c.last_verified && <> · 条目最近核对 <time datetime={updated}>{formatDate(updated)}</time></>}
       <span class="cc-diff" aria-label={`难度 ${c.difficulty}/3`}>{[1, 2, 3].map((n) => <i class={n <= c.difficulty ? 'on' : ''} />)}</span></p>
+    <p class="review-summary">共 {items.length} 项{pending>0 && <strong> · 其中 {pending} 项待核实，使用前请查看主管机构原文</strong>}</p>
   </header>
 
   <div class="cc-with-help">
@@ -133,7 +157,7 @@ for (const item of items) {
   )}
 
   {guide && <h2 class="section-title" id="items">事项明细</h2>}
-  <div class="cc-items">
+  <div class="cc-items" id="checklist">
     {items.map((it) => (
       <article class={`cc-item card ${it.mandatory ? 'is-must' : ''}`} id={it.id}>
         <div class="card-top">
@@ -166,6 +190,7 @@ for (const item of items) {
             </ul>
           </details>
         )}
+        <p class="item-check"><a href={'#'+it.id} aria-label={'定位到'+it.name_zh}>条目链接</a> · 来源核对 <time datetime={it.source_checked}>{it.source_checked}</time>{it.needs_review && ' · 待核实'}</p>
         <a class="text-link cc-src" href={it.official_url} target="_blank" rel="noopener noreferrer">官方来源 · {host(it.official_url)} ↗</a>
       </article>
     ))}
@@ -191,3 +216,13 @@ for (const item of items) {
   </div>
   <DocPreviewDialog ids={[...previewIds]} market={c.name_zh} />
 </Base>
+
+<style>
+  .review-summary,.item-check{color:var(--muted);font-size:14px;margin-top:12px}
+  .review-summary strong{color:var(--amber-ink)}
+  .item-check a{color:var(--accent);text-underline-offset:4px}
+  .cc-main { overflow-wrap: anywhere; }
+  .cc-item .cc-src { display: block; white-space: normal; overflow-wrap: anywhere; }
+  .cc-item:target{outline:2px solid var(--focus)}
+  .cc-item{scroll-margin-top:140px}
+</style>

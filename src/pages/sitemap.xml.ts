@@ -1,6 +1,8 @@
+import { topics } from '../lib/topics';
 import type { APIRoute } from 'astro';
 import {
   getCompliance,
+  complianceUpdated,
   getHsCodesDataset,
   getNews,
   getPlatformMeta,
@@ -31,16 +33,19 @@ export const GET: APIRoute = ({ site }) => {
   const contentDate = latestContentDate();
   const platformsUpdated = getPlatformMeta().updated;
   const hsVersion = laterDate([getHsCodesDataset().version]);
-  const complianceDates = getCompliance().map((country) => country.last_verified);
+  const complianceDates = getCompliance().map(complianceUpdated);
   const complianceLatest = laterDate(complianceDates);
 
   const entries: Entry[] = [
     { loc: pageUrl('/', origin), lastmod: contentDate },
     { loc: pageUrl('/news', origin), lastmod: newsChecked },
-    ...getNews().filter(item=>!item.sample).map((item) => ({
-      loc: pageUrl(`/news/${item.slug}`, origin),
-      lastmod: laterDate([item.date, item.checked]),
-    })),
+    ...topics().map((t) => ({ loc: pageUrl(t.path, origin), lastmod: t.updated })),
+    ...getNews()
+      .filter((item) => !item.sample)
+      .map((item) => ({
+        loc: pageUrl(`/news/${item.slug}`, origin),
+        lastmod: laterDate([item.date, item.checked]),
+      })),
     { loc: pageUrl('/compliance', origin), lastmod: complianceLatest },
     { loc: pageUrl('/guides/cross-border-cosmetics-regulations', origin), lastmod: contentDate },
     { loc: pageUrl(REGULATION_DIGEST.path, origin), lastmod: contentDate },
@@ -49,7 +54,7 @@ export const GET: APIRoute = ({ site }) => {
     { loc: pageUrl('/compliance/templates', origin), lastmod: complianceLatest },
     ...getCompliance().map((country) => ({
       loc: pageUrl(`/compliance/${country.country}`, origin),
-      lastmod: laterDate([country.last_verified]),
+      lastmod: complianceUpdated(country),
     })),
     { loc: pageUrl('/hs-codes', origin), lastmod: hsVersion ?? siteUpdated },
     { loc: pageUrl('/rankings', origin), lastmod: captured ?? siteUpdated },

@@ -4906,11 +4906,13 @@ button.source-button.is-sending::before {
 
 /* Phone chip rows are nowrap. A zero minimum keeps that min-content width
    from becoming the grid track and stretching the result cards. */
+.cc-with-help,
 .hs-layout {
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
 }
 
+.cc-with-help > *,
 .hs-layout > * {
   min-width: 0;
 }

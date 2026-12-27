@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopicLinks from '../../components/TopicLinks.astro';
+import { topics } from '../../lib/topics';
+import { getCompliance, getSite } from '../../lib/content';
+import { url, formatDate } from '../../lib/format';
+import { pageUrl } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return topics().map(topic => ({params:{tag:topic.id}, props:{topic}}));
+}
+const { topic } = Astro.props;
+const {articles,title,intro,updated} = topic;
+const names = getSite().categoryLabels;
+const origin = Astro.site ?? Astro.url;
+const canonical = pageUrl(topic.path,origin);
+const markets = getCompliance().map(c => ({
+  ...c, count:articles.filter(n=>n.countries.includes(c.country)).length
+})).filter(c=>c.count).sort((a,b)=>b.count-a.count);
+const list = {
+  '@type':'ItemList', '@id':canonical+'#reports', name:title,
+  numberOfItems:articles.length,
+  itemListElement:articles.map((n,i)=>({
+    '@type':'ListItem',position:i+1,name:n.title,url:pageUrl('/news/'+n.slug,origin)
+  }))
+};
+---
+<Base title={title+'专题'} titleBrand="channel" description={intro} modified={updated}
+  pageType="CollectionPage" mainEntity={list['@id']} extraGraph={[list]}
+  crumbs={[{name:'首页',href:'/'},{name:'行业资讯',href:'/news'},{name:title,href:topic.path}]}>
+  <header class="page-head">
+    <a class="kicker" href={url('/news')}>← 行业资讯</a>
+    <h1>{title}</h1>
+    <p class="lede">{intro}</p>
+    <p class="updated-line">{articles.length} 篇报道 · 最近核对 <time datetime={updated}>{formatDate(updated)}</time></p>
+  </header>
+  <TopicLinks active={topic.id}/>
+  <div class="archive">
+    <section id="reports">
+      <h2>专题报道</h2>
+      {articles.map(n=><article>
+        <div class="meta">{names[n.category]}　·　<time datetime={n.date}>{formatDate(n.date)}</time></div>
+        <h3><a href={url('/news/'+n.slug)}>{n.title}</a></h3>
+        <p>{n.summary}</p>
+        {n.key_date && <p class="date">{n.key_date.label} · <time datetime={n.key_date.date}>{n.key_date.date}</time></p>}
+        <a class="source" href={n.source_url} rel="noreferrer" target="_blank">来源 · {n.source_name} ↗</a>
+      </article>)}
+    </section>
+    <aside>
+      {markets.length>0 && <><h2>相关市场合规清单</h2>
+      {markets.slice(0,10).map(c=><a href={url('/compliance/'+c.country)}>{c.name_zh} <span>→</span></a>)}</>}
+      <a href={url('/guides/cross-border-cosmetics-regulations')}>跨境美妆法规指南 <span>→</span></a>
+      <a href={url('/hs-codes')}>海关编码速查 <span>→</span></a>
+      <a href={url('/news?tag='+topic.id)}>全部相关资讯（含待核实）<span>→</span></a>
+    </aside>
+  </div>
+</Base>
+<style>
+  .archive {display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:6%;padding-top:18px}
+  h2{font-size:21px}
+  article{padding:28px 0;border-bottom:1px solid var(--line)}
+  .meta,.source{font-size:14px;color:var(--muted)}
+  h3{margin:10px 0;font-size:21px;line-height:1.55}
+  a{text-decoration:none;overflow-wrap:anywhere}
+  a:hover,.date{color:var(--accent)}
+  article p{margin:12px 0;line-height:1.85}
+  aside h2{margin-bottom:12px}
+  aside a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+  aside span{color:var(--accent)}
+  @media(max-width:800px){.archive{grid-template-columns:1fr;gap:24px}h3{font-size:18px}}
+</style>

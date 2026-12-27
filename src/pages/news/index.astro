@@ -1,4 +1,5 @@
 ---
+import TopicLinks from '../../components/TopicLinks.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import Base from '../../layouts/Base.astro';
 import { getCompliance, getNews, getSite, latestNewsCheck, newsPlatformFacets, newsTagFacets } from '../../lib/content';
@@ -37,6 +38,7 @@ const marketNames = JSON.stringify(Object.fromEntries(getCompliance().map((count
       <span class="muted">· {news.length} 条</span>
     </p>
   </header>
+  <TopicLinks />
   {
     news.length === 0 ? (
       <p class="empty card">{site.empty.news}</p>

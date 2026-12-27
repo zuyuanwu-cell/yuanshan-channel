@@ -24,6 +24,9 @@ interface Props {
   published?: string;
   modified?: string;
   citation?: string;
+  pageType?: 'WebPage' | 'CollectionPage';
+  mainEntity?: string;
+  markets?: string[];
   section?: string;
   keywords?: string[];
   dataPath?: string;
@@ -42,6 +45,7 @@ const {
   published,
   modified,
   citation, section, keywords, dataPath,
+  pageType = 'WebPage', mainEntity, markets,
   crumbs = [],
   extraGraph = [],
 } = Astro.props;
@@ -77,7 +81,8 @@ const graph: Record<string, unknown>[] = [
     publisher: { '@id': orgId },
   },
   {
-    '@type': 'WebPage',
+    '@type': pageType,
+    mainEntity: mainEntity ? { '@id': mainEntity } : ogType === 'article' ? { '@id': canonical.href+'#article' } : undefined,
     '@id': pageId,
     url: canonical.href,
     name: fullTitle,
@@ -94,6 +99,8 @@ if (ogType === 'article' && title) {
     '@id': canonical.href + '#article',
     url: canonical.href,
     articleSection: section,
+    isAccessibleForFree: true,
+    spatialCoverage: markets?.map(name => ({'@type':'Place', name})),
     keywords,
     citation,
     ...(dataPath ? {encoding:{'@type':'MediaObject',encodingFormat:'application/json',contentUrl:absoluteUrl(dataPath,origin)}} : {}),

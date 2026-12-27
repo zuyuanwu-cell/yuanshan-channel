@@ -1,6 +1,8 @@
 ---
+import { topicPaths } from '../../lib/topics';
+import { getComplianceCountry } from '../../lib/content';
 import { illustration } from '../../lib/editorial';
-import { htmlToText } from '../../lib/feed-filter.mjs';
+import { htmlToText, sortIds } from '../../lib/feed-filter.mjs';
 import Stamps from '../../components/Stamps.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import Base from '../../layouts/Base.astro';
@@ -22,6 +24,8 @@ const article = item.bodyHtml.replace(/<h2>(.*?)<\/h2>/gs, (_, heading) => {
   toc.push(htmlToText(heading));
   return '<h2 id="section-' + toc.length + '">' + heading + '</h2>';
 });
+const paths = topicPaths();
+const markets = sortIds(item.countries).map((id:string) => getComplianceCountry(id)?.name_zh ?? id);
 const related = relatedNews(item);
 const ends = articleEndLinks(item);
 const showBanner = item.sample || item.needs_review;
@@ -34,6 +38,7 @@ const days = item.key_date ? daysFromToday(item.key_date.date) : null;
   description={showBanner ? '待核实 · '+item.summary : item.summary}
   ogType="article"
   image={illustration(item)}
+  markets={markets.length ? markets : undefined}
   section={site.categoryLabels[item.category]}
   keywords={item.tags.map(t=>site.newsTags[t] ?? t)}
   dataPath={`/v1/news/${item.slug}.json`}
@@ -62,9 +67,10 @@ const days = item.key_date ? daysFromToday(item.key_date.date) : null;
       <span>{site.ui.checkedAt} <time datetime={item.checked}>{formatDate(item.checked)}</time></span>
       <span>{site.ui.sourceName} · {item.source_name}</span>
     </p>
+    {markets.length > 0 && <p class="dateline">涉及市场 · {markets.join('、')}</p>}
     <div class="tag-row">
       {item.tags.map((tag) => (
-        <a class="tag" href={url(`/news?tag=${tag}`)}>#{site.newsTags[tag] ?? tag}</a>
+        <a class="tag" href={url(paths.get(tag) ?? `/news?tag=${tag}`)}>#{site.newsTags[tag] ?? tag}</a>
       ))}
     </div>
   </header>

@@ -1,3 +1,4 @@
+import { topics } from '../lib/topics';
 import type { APIRoute } from 'astro';
 import { getSite, getNews } from '../lib/content';
 import { absoluteUrl } from '../lib/seo';
@@ -22,7 +23,13 @@ export const GET: APIRoute = ({ site, url }) => {
       ['关于本站', '/about'],
     ].map(([name, path]) => `- [${name}](${link(path)})`),
     '',
+    '## 行业专题',
+    ...topics().map((t) => `- [${t.title}](${link(t.path)}) · ${t.articles.length} 篇`),
+    '',
     '## 公开数据',
+    '每篇资讯的 JSON 包含 canonical、市场名称和 item。引用请链接 canonical 并核对 item.source_url。key_date 应按 label 解释，不一定是生效日期。',
+    '合规清单按 market.items 逐项读取。保留 needs_review 标记，引用 permalink 和 official_url，source_checked 是来源核对日。',
+    `- [各市场合规清单与 JSON 索引](${link('/markets.txt')})`,
     ...['/v1.json', '/v1/markets.json', '/v1/updates.json', '/rss.xml', '/sitemap.xml'].map(
       (p) => `- [${p}](${link(p)})`,
     ),

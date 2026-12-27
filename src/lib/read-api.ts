@@ -281,7 +281,11 @@ export function updatesDocument() {
 export function newsDocument(slug: string) {
   const item = feedItems().find((entry) => entry.kind === 'news' && entry.id === slug);
   if (!item) throw new Error(`未知资讯 ${slug}`);
-  return baseDoc('news', { item });
+  return baseDoc('news', {
+    canonical: absoluteUrl(item.page),
+    market_names: item.markets.map(id => getComplianceCountry(id)?.name_zh ?? id),
+    item,
+  });
 }
 
 export function feedDocument(markets: string[], types: string[], meta: { id: string; title: string; kind?: string }) {
@@ -361,7 +365,13 @@ export function complianceDocument(id: string) {
     region: country.region,
     region_slug: regionSlug(country.region),
     page: withTrailingSlash(`/compliance/${country.country}`),
-    market: country,
+    canonical: absoluteUrl('/compliance/'+country.country),
+    market: {
+      ...country,
+      items: country.items.map(entry => ({
+        ...entry, permalink: absoluteUrl('/compliance/'+country.country+'#'+entry.id)
+      }))
+    },
   });
 }
 

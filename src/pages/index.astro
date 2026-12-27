@@ -1,4 +1,5 @@
 ---
+import TopicLinks from '../components/TopicLinks.astro';
 import Base from '../layouts/Base.astro';
 import {getSite,getNews,getCompliance} from '../lib/content';
 import {url,formatDate} from '../lib/format';
@@ -71,6 +72,7 @@ const origin=Astro.site ?? Astro.url;
     <p class="no-stories" hidden>暂无收藏。点击文章图片上的书签，即可保存在此浏览器。</p>
     <button class="load-stories">加载更多 ↓</button>
   </section>
+  <TopicLinks />
 </Base>
 <script>
   const slides=Array.from(document.querySelectorAll<HTMLElement>('.slide'));

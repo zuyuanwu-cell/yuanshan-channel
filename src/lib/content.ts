@@ -281,6 +281,7 @@ export function latestContentDate(): string {
   const dates = [
     getSite().updated,
     ...getNews().map((item) => item.checked),
+    ...getCompliance().map(complianceUpdated),
     ...getRankings().map((item) => item.date),
   ];
   return dates.sort().at(-1) ?? getSite().updated;
@@ -348,6 +349,10 @@ export function getCompliance(): ComplianceCountry[] {
   complianceCache = list.sort((a, b) => REGION_ORDER.indexOf(a.region) - REGION_ORDER.indexOf(b.region) || a.country.localeCompare(b.country));
   return complianceCache;
 }
+export function complianceUpdated(c: ComplianceCountry): string {
+  return [c.last_verified, ...c.items.map(i => i.source_checked)].sort().at(-1)!;
+}
+
 export function getComplianceCountry(cc: string): ComplianceCountry | undefined {
   return getCompliance().find((c) => c.country === cc);
 }
