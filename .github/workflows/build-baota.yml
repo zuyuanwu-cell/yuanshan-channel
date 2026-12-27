@@ -36,6 +36,13 @@ jobs:
           PUBLIC_UMAMI_URL: ${{ secrets.PUBLIC_UMAMI_URL }}
           PUBLIC_UMAMI_WEBSITE_ID: ${{ secrets.PUBLIC_UMAMI_WEBSITE_ID }}
 
+      - name: Validate SEO and discovery files
+        run: node scripts/check-discovery.mjs
+
+      - name: Check previous production pages
+        continue-on-error: true
+        run: node scripts/check-live.mjs --baseline
+
       - name: Publish dist to deploy branch
         run: |
           set -euo pipefail
@@ -53,3 +60,7 @@ jobs:
           git push -f origin deploy
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify production after Baota sync
+        timeout-minutes: 9
+        run: node scripts/check-live.mjs
